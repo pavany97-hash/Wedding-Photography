@@ -31,6 +31,7 @@ export function PortfolioGallery({
   >("All");
   const [showAllArchive, setShowAllArchive] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const filteredItems = useMemo(() => {
@@ -100,10 +101,28 @@ export function PortfolioGallery({
     onInquireWithPackage(packageSuggestion);
   };
 
+  const handleToggleArchive = () => {
+    if (showAllArchive) {
+      setShowAllArchive(false);
+      requestAnimationFrame(() => {
+        const prefersReduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        sectionRef.current?.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+      return;
+    }
+    setShowAllArchive(true);
+  };
+
   return (
     <section
       id="portfolio"
-      className="relative border-t border-[#f5efe6]/8 bg-[#0a0908] py-20 sm:py-28"
+      ref={sectionRef}
+      className="relative scroll-mt-16 border-t border-[#f5efe6]/8 bg-[#0a0908] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -207,7 +226,7 @@ export function PortfolioGallery({
           <div className="mt-12 flex justify-center">
             <button
               type="button"
-              onClick={() => setShowAllArchive((prev) => !prev)}
+              onClick={handleToggleArchive}
               className="inline-flex items-center gap-2.5 rounded-full border border-[#c9a461]/50 bg-[#141210] px-7 py-3.5 text-xs font-medium tracking-[0.16em] uppercase text-[#dfbc7a] transition-colors hover:bg-[#c9a461] hover:text-[#0a0908]"
             >
               <span>
