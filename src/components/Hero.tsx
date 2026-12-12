@@ -3,10 +3,10 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/portfolio";
 import { ArrowRightIcon, ArrowUpRightIcon, InstagramIcon } from "./Icons";
 
 const CREDENTIALS = [
+  { metric: "265+ Works", label: "Curated Instagram Archive" },
+  { metric: "6 Genres", label: "Portraits · Concerts · Pre-Weddings" },
   { metric: "Bengaluru & AP", label: "Primary Studio Hubs" },
-  { metric: "Portraits · Live", label: "Models, Concerts & Pubs" },
   { metric: "48 hrs", label: "Express Preview Gallery" },
-  { metric: "Photo + Reel", label: "Filmmaker & Visuals" },
 ];
 
 export function Hero() {

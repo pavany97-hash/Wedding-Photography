@@ -29,13 +29,17 @@ export function PortfolioGallery({
   const [activeCategory, setActiveCategory] = useState<
     "All" | PortfolioCategory
   >("All");
+  const [showAllArchive, setShowAllArchive] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const filteredItems = useMemo(() => {
-    if (activeCategory === "All") return PORTFOLIO_ITEMS;
-    return PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory !== "All") {
+      return PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
+    }
+    if (showAllArchive) return PORTFOLIO_ITEMS;
+    return PORTFOLIO_ITEMS.filter((item) => item.featuredInAll);
+  }, [activeCategory, showAllArchive]);
 
   const activeIndex = useMemo(() => {
     if (!selectedId) return -1;
@@ -149,7 +153,7 @@ export function PortfolioGallery({
           </div>
         </div>
 
-        {/* Asymmetric editorial gallery grid */}
+          {/* Asymmetric editorial gallery grid */}
         <div className="mt-12 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
           {filteredItems.map((item) => (
             <article
@@ -198,6 +202,22 @@ export function PortfolioGallery({
             </article>
           ))}
         </div>
+
+        {activeCategory === "All" && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllArchive((prev) => !prev)}
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#c9a461]/50 bg-[#141210] px-7 py-3.5 text-xs font-medium tracking-[0.16em] uppercase text-[#dfbc7a] transition-colors hover:bg-[#c9a461] hover:text-[#0a0908]"
+            >
+              <span>
+                {showAllArchive
+                  ? "Show Featured 9 Highlights"
+                  : `Explore All ${PORTFOLIO_ITEMS.length} Curated Works`}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Top-layer Lightbox Modal Dialog */}

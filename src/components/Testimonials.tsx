@@ -11,9 +11,9 @@ import { ArrowUpRightIcon, InstagramIcon } from "./Icons";
 export function Testimonials() {
   const instaPreview = [
     PORTFOLIO_ITEMS[1],
-    PORTFOLIO_ITEMS[2],
-    PORTFOLIO_ITEMS[3],
-    PORTFOLIO_ITEMS[7],
+    PORTFOLIO_ITEMS[5],
+    PORTFOLIO_ITEMS[4],
+    PORTFOLIO_ITEMS[6],
   ];
 
   return (
