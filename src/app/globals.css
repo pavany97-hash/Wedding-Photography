@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #0a0908;
+  --bg-surface: #141210;
+  --bg-elevated: #1c1915;
+  --ink-ivory: #f5efe6;
+  --ink-stone: #b8afa3;
+  --ink-muted: #7f776b;
+  --accent-gold: #c9a461;
+  --accent-gold-hover: #dfbc7a;
+  --border-subtle: rgba(245, 239, 230, 0.09);
+  --border-gold: rgba(201, 164, 97, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--bg-obsidian);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ivory: var(--ink-ivory);
+  --color-stone: var(--ink-stone);
+  --color-muted: var(--ink-muted);
+  --color-gold: var(--accent-gold);
+  --color-gold-hover: var(--accent-gold-hover);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-ivory);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Responsive editorial display typography (max <= 2.5 * min for WCAG 1.4.4 resize) */
+.hero-headline {
+  font-size: clamp(2.6rem, 1.5rem + 4.2vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.section-headline {
+  font-size: clamp(2rem, 1.35rem + 2.3vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* Subtle film grain atmospheric texture */
+.film-grain {
+  background-image: radial-gradient(rgba(245, 239, 230, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Top-layer Lightbox & Mobile Drawer Dialog animations + scroll containment */
+dialog.editorial-dialog {
+  opacity: 0;
+  margin: auto;
+  max-width: min(94vw, 1140px);
+  max-height: 92dvh;
+  border: 1px solid var(--border-gold);
+  background: #110f0d;
+  color: var(--ink-ivory);
+  padding: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.editorial-dialog {
+    transform: scale(0.96);
+  }
+}
+
+dialog.editorial-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.editorial-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(5, 4, 3, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.editorial-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  :is(dialog.editorial-dialog[open]):where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog.editorial-dialog[open]):where(:not([data-closing])) {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    :is(dialog.editorial-dialog[open]):where(:not([data-closing])) {
+      transform: scale(0.96);
+    }
+  }
+}
+
+:is(dialog.editorial-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgba(5, 4, 3, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+@starting-style {
+  :is(dialog.editorial-dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgba(5, 4, 3, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.editorial-dialog,
+  dialog.editorial-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Scroll-driven reveal progressive enhancement */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes editorial-reveal {
+      from {
+        opacity: 0;
+        translate: 0 22px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .scroll-reveal {
+      animation: editorial-reveal auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+/* Form validation after interaction (:user-invalid / :user-valid + fallback) */
+.field-control {
+  background-color: rgba(26, 23, 20, 0.85);
+  border: 1px solid rgba(245, 239, 230, 0.14);
+  color: var(--ink-ivory);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-control:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(201, 164, 97, 0.16);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #e06c5f;
+  background-color: rgba(224, 108, 95, 0.08);
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(145, 196, 148, 0.55);
+}
+
+.error-msg {
+  display: none;
+  color: #f08a7e;
+  font-size: 0.8125rem;
+  margin-top: 0.375rem;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Visually hidden helper for polite screen-reader live region */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
