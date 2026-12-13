@@ -19,8 +19,8 @@ const CREDENTIALS = [
   { metric: "48 hrs", label: "Express Preview Gallery" },
 ];
 
-const HERO_VIDEO_SRC =
-  "/videos/Pavan-Yeddala-Monica-Pre-wedding-ohbangaramsong.mp4";
+const HERO_VIDEO_SRC = "/videos/FP.mp4";
+const HERO_IMAGE_SRC = "/images/hero/wsn06716-prewedding.jpg";
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -57,19 +57,20 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[92dvh] flex-col justify-end overflow-hidden bg-[#0a0908] pt-28"
+      className="relative flex flex-col justify-end overflow-hidden bg-[#0a0908] pt-[72px] lg:min-h-[92dvh] lg:pt-28"
     >
-      {/* Full-bleed pre-wedding film backdrop */}
-      <div className="absolute inset-0">
+      {/* Single responsive video container:
+          16:9 uncropped cinema frame on mobile/tablet, full-bleed backdrop on desktop */}
+      <div className="relative aspect-video w-full overflow-hidden bg-[#0a0908] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
         <video
           ref={videoRef}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain lg:object-cover"
           autoPlay
           loop
           muted={isMuted}
           playsInline
           preload="metadata"
-          poster="/images/ig/pulicat-couple.jpg"
+          poster={HERO_IMAGE_SRC}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           aria-label="Pre-wedding film featuring Pavan Yeddala and Monica"
@@ -80,18 +81,52 @@ export function Hero() {
         {/* Layered editorial obsidian vignettes for crisp text legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0a0908]/90 via-[#0a0908]/65 to-[#0a0908]/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0908] via-transparent to-[#0a0908]/30 lg:bg-gradient-to-r lg:from-[#0a0908]/92 lg:via-[#0a0908]/65 lg:to-[#0a0908]/20"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-transparent to-[#0a0908]/65"
+          className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-gradient-to-t lg:from-[#0a0908] lg:via-transparent lg:to-[#0a0908]/65"
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 sm:pb-16">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#c9a461]/35 bg-[#141210]/80 px-4 py-1.5 backdrop-blur-sm">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-4 pb-12 sm:px-8 lg:pt-0 lg:pb-16">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-10">
+          {/* Playback & audio controls: directly beneath video on mobile, bottom-right on desktop */}
+          <div className="order-1 flex flex-wrap items-center gap-2.5 lg:order-2 lg:self-end">
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={isPlaying ? "Pause hero film" : "Play hero film"}
+              aria-pressed={isPlaying}
+              className="inline-flex items-center gap-2 rounded-full border border-[#c9a461]/35 bg-[#141210]/85 px-4 py-2 text-[11px] font-mono tracking-[0.14em] uppercase text-[#f5efe6] backdrop-blur-sm transition-colors hover:border-[#c9a461] hover:bg-[#1c1915]"
+            >
+              {isPlaying ? (
+                <PauseIcon className="h-3.5 w-3.5 text-[#c9a461]" />
+              ) : (
+                <PlayIcon className="h-3.5 w-3.5 text-[#c9a461]" />
+              )}
+              <span>{isPlaying ? "Pause" : "Play"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? "Unmute hero film audio" : "Mute hero film audio"}
+              aria-pressed={!isMuted}
+              className="inline-flex items-center gap-2 rounded-full border border-[#c9a461]/35 bg-[#141210]/85 px-4 py-2 text-[11px] font-mono tracking-[0.14em] uppercase text-[#dfbc7a] backdrop-blur-sm transition-colors hover:border-[#c9a461] hover:bg-[#1c1915]"
+            >
+              {isMuted ? (
+                <VolumeOffIcon className="h-3.5 w-3.5 text-[#c9a461]" />
+              ) : (
+                <VolumeOnIcon className="h-3.5 w-3.5 text-[#c9a461]" />
+              )}
+              <span>{isMuted ? "Sound On" : "Mute"}</span>
+            </button>
+          </div>
+
+          {/* Primary editorial copy & CTAs */}
+          <div className="order-2 max-w-2xl lg:order-1">
+            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#c9a461]/35 bg-[#141210]/80 px-4 py-1.5 backdrop-blur-sm sm:mb-6">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-[#c9a461]"
@@ -108,14 +143,14 @@ export function Hero() {
               </em>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#b8afa3] sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#b8afa3] sm:mt-6 sm:text-lg">
               Editorial model portfolios, live concerts, vibrant pub nightlife,
               and candid pre-wedding storytelling by{" "}
               <span className="text-[#f5efe6]">Pavan Yeddala</span> across
               Bengaluru and Andhra Pradesh.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-9">
               <a
                 href="#inquire"
                 className="group inline-flex items-center gap-3 rounded-full bg-[#c9a461] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#0a0908] transition-colors hover:bg-[#dfbc7a]"
@@ -143,43 +178,10 @@ export function Hero() {
               </a>
             </div>
           </div>
-
-          {/* Pre-wedding film playback & audio controls */}
-          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? "Pause hero film" : "Play hero film"}
-              aria-pressed={isPlaying}
-              className="inline-flex items-center gap-2 rounded-full border border-[#c9a461]/35 bg-[#141210]/80 px-4 py-2 text-[11px] font-mono tracking-[0.14em] uppercase text-[#f5efe6] backdrop-blur-sm transition-colors hover:border-[#c9a461] hover:bg-[#1c1915]"
-            >
-              {isPlaying ? (
-                <PauseIcon className="h-3.5 w-3.5 text-[#c9a461]" />
-              ) : (
-                <PlayIcon className="h-3.5 w-3.5 text-[#c9a461]" />
-              )}
-              <span>{isPlaying ? "Pause" : "Play"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? "Unmute hero film audio" : "Mute hero film audio"}
-              aria-pressed={!isMuted}
-              className="inline-flex items-center gap-2 rounded-full border border-[#c9a461]/35 bg-[#141210]/80 px-4 py-2 text-[11px] font-mono tracking-[0.14em] uppercase text-[#dfbc7a] backdrop-blur-sm transition-colors hover:border-[#c9a461] hover:bg-[#1c1915]"
-            >
-              {isMuted ? (
-                <VolumeOffIcon className="h-3.5 w-3.5 text-[#c9a461]" />
-              ) : (
-                <VolumeOnIcon className="h-3.5 w-3.5 text-[#c9a461]" />
-              )}
-              <span>{isMuted ? "Sound On" : "Mute"}</span>
-            </button>
-          </div>
         </div>
 
         {/* Bottom editorial trust strip */}
-        <div className="mt-14 grid grid-cols-2 gap-6 border-t border-[#f5efe6]/12 pt-7 sm:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-[#f5efe6]/12 pt-7 sm:mt-14 sm:grid-cols-4">
           {CREDENTIALS.map((item) => (
             <div key={item.label}>
               <p className="font-display text-2xl font-medium text-[#f5efe6] sm:text-3xl">
